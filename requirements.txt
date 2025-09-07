@@ -1,0 +1,5 @@
+flask>=3.0.0
+ultralytics>=8.2.0
+werkzeug>=3.0.0
+torch       # ให้ตรงกับสภาพแวดล้อมของคุณ (CPU/GPU)
+torchvision # ถ้าโมเดลต้องใช้

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>วิเคราะห์การขาดสารอาหารใบพืช</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 24px auto; line-height:1.6; }
+    .card { border:1px solid #e5e7eb; border-radius:12px; padding:16px; }
+    button { background:#2563eb; color:white; padding:10px 16px; border:none; border-radius:8px; cursor:pointer; }
+    button:hover { background:#1e40af; }
+    .hint { font-size:13px; color:#6b7280; }
+  </style>
+</head>
+<body>
+  <h1>อัปโหลดรูปภาพใบพืช (สูงสุด 5 รูป)</h1>
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+
+  <div class="card">
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" id="files" name="files" accept="image/*" multiple required>
+      <div id="info" class="hint"></div>
+      <ul id="list" class="hint"></ul>
+      <br>
+      <button id="submitBtn" type="submit">วิเคราะห์</button>
+    </form>
+    <p class="hint">* รองรับ .png .jpg .jpeg — เลือกหลายรูปได้ด้วย Ctrl/Shift</p>
+  </div>
+
+  <script>
+    const input = document.getElementById('files');
+    const info  = document.getElementById('info');
+    const list  = document.getElementById('list');
+    const btn   = document.getElementById('submitBtn');
+
+    input.addEventListener('change', () => {
+      const files = Array.from(input.files);
+      list.innerHTML = '';
+      if (files.length > 5) {
+        info.textContent = `เลือก ${files.length} ไฟล์ — เกิน 5 รูป (เลือกใหม่)`;
+        info.style.color = 'red';
+        btn.disabled = true;
+      } else {
+        info.textContent = `เลือก ${files.length}/5 ไฟล์`;
+        info.style.color = '';
+        btn.disabled = false;
+        files.forEach(f => {
+          const li = document.createElement('li');
+          li.textContent = `${f.name} (${Math.round(f.size/1024)} KB)`;
+          list.appendChild(li);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
